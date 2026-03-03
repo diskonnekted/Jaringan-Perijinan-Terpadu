@@ -3,8 +3,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { redirect } from "next/navigation";
 
-export default function SuperadminDashboard() {
-  const session = cookies().get("sa_session")?.value;
+export default async function SuperadminDashboard() {
+  const cookieStore = await cookies();
+  const session = cookieStore.get("sa_session")?.value;
   if (session !== "ok") {
     redirect("/superadmin");
   }

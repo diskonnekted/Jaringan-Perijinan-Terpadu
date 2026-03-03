@@ -31,7 +31,7 @@ export default function Header() {
             Pengaduan
           </Link>
           <Link
-            href="/pemohon/dashboard"
+            href="/login"
             className="rounded-md bg-[#1e3a8a] text-white px-3 py-1.5 hover:bg-[#162b68] transition"
           >
             Login

@@ -11,23 +11,33 @@ export default function AlunAlunTimeline() {
 
   const parallel = [
     {
-      name: "OPD A (Dinas Perhubungan)",
+      name: "Dinas Perhubungan",
       items: [
-        { title: "Rekom Teknis A", status: "Proses", tanggal: "03-03-2026", durasi: "1 hari", sla: "1 hari" },
-        { title: "Validasi Dokumen A", status: "Menunggu", tanggal: "-", durasi: "-", sla: "6 jam" },
+        { title: "Rekomendasi OPD (Dishub)", status: "Proses", tanggal: "03-03-2026", durasi: "6 jam", sla: "1 hari" },
       ],
     },
     {
-      name: "OPD B (Dinas Pariwisata)",
+      name: "DPPKAD",
       items: [
-        { title: "Rekom Teknis B", status: "Selesai", tanggal: "03-03-2026", durasi: "6 jam", sla: "8 jam" },
-        { title: "Validasi Dokumen B", status: "Proses", tanggal: "03-03-2026", durasi: "3 jam", sla: "4 jam" },
+        { title: "Rekomendasi OPD (DPPKAD)", status: "Menunggu", tanggal: "-", durasi: "-", sla: "1 hari" },
+      ],
+    },
+    {
+      name: "Satpol PP",
+      items: [
+        { title: "Rekomendasi OPD (Satpol PP)", status: "Selesai", tanggal: "03-03-2026", durasi: "2 jam", sla: "8 jam" },
+      ],
+    },
+    {
+      name: "PUPR",
+      items: [
+        { title: "Rekomendasi OPD (PUPR)", status: "Proses", tanggal: "03-03-2026", durasi: "3 jam", sla: "8 jam" },
       ],
     },
   ];
 
   const postSteps: Step[] = [
-    { title: "Verifikator", status: "Menunggu", tanggal: "-", durasi: "-", sla: "1 hari" },
+    { title: "Verifikator (Dinas Perizinan)", status: "Menunggu", tanggal: "-", durasi: "-", sla: "1 hari" },
     { title: "Kadin", status: "Menunggu", tanggal: "-", durasi: "-", sla: "1 hari" },
     { title: "Selesai", status: "Menunggu", tanggal: "-", durasi: "-" },
   ];
