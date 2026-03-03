@@ -1,65 +1,102 @@
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      <main className="flex-1">
+        <section className="bg-white border-b border-zinc-200">
+          <div className="mx-auto max-w-7xl px-4 py-16 grid md:grid-cols-2 gap-8 items-center">
+            <div>
+              <div className="mb-4 inline-flex items-center gap-3">
+                <Image
+                  src="/logo.png"
+                  alt="Logo JITU"
+                  width={96}
+                  height={96}
+                  priority
+                />
+                <span className="hidden sm:inline text-[#1e3a8a] font-semibold text-xl">
+                  JITU
+                </span>
+              </div>
+              <h1 className="text-3xl sm:text-4xl font-bold text-[#1e3a8a]">
+                JITU: Jaringan Izin Terpadu Banjarnegara
+              </h1>
+              <p className="mt-4 text-zinc-600">
+                Layanan perizinan modern, transparan, dan cepat. Cek proses
+                permohonan Anda dan ajukan izin baru melalui portal terpadu.
+              </p>
+              <div className="mt-6 flex gap-3">
+                <a
+                  href="/tracking"
+                  className="inline-flex items-center rounded-md bg-[#1e3a8a] px-4 py-2 text-white hover:bg-[#162b68] transition"
+                >
+                  Cek Tracking Izin
+                </a>
+                <a
+                  href="/pemohon/dashboard"
+                  className="inline-flex items-center rounded-md border border-[#1e3a8a] px-4 py-2 text-[#1e3a8a] hover:bg-[#1e3a8a]/5 transition"
+                >
+                  Daftar Izin Online
+                </a>
+              </div>
+            </div>
+            <div className="bg-[#f3f4f6] rounded-lg h-56 sm:h-72 border border-zinc-200 overflow-hidden relative">
+              <Image
+                src="/slider1.jpg"
+                alt="Informasi publik"
+                fill
+                className="object-cover"
+                priority
+              />
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 py-12 grid sm:grid-cols-2 gap-6">
+          <div className="rounded-lg border border-zinc-200 bg-white p-6">
+            <h3 className="text-lg font-semibold text-zinc-900">
+              Cek Tracking Izin
+            </h3>
+            <p className="mt-1 text-sm text-zinc-600">
+              Masukkan Nomor Register untuk melihat status permohonan.
+            </p>
+            <div className="mt-4 flex gap-2">
+              <input
+                type="text"
+                placeholder="Nomor Register"
+                className="flex-1 rounded-md border border-zinc-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
+              />
+              <a
+                href="/tracking"
+                className="rounded-md bg-[#1e3a8a] px-4 py-2 text-white hover:bg-[#162b68]"
+              >
+                Cari
+              </a>
+            </div>
+          </div>
+          <div className="rounded-lg border border-zinc-200 bg-white p-6">
+            <h3 className="text-lg font-semibold text-zinc-900">
+              Daftar Izin Online
+            </h3>
+            <p className="mt-1 text-sm text-zinc-600">
+              Ajukan izin baru melalui portal JITU.
+            </p>
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="/pemohon/dashboard"
+              className="mt-4 inline-flex rounded-md bg-[#dc2626] px-4 py-2 text-white hover:bg-[#b71e1e]"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+              Ajukan Izin Baru
+            </a>
+          </div>
+        </section>
       </main>
+      <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }
